@@ -4,12 +4,11 @@ import { Card } from 'client/components/Form/Card';
 import LocationMap from 'client/components/misc/LocationMap';
 import Flag from 'client/components/misc/Flag';
 import { TextSizes } from 'client/styles/typography';
+import colors from 'client/styles/colors';
 import Row, { StyledRow } from 'client/components/Form/Row';
 
-const cardStyles = '';
-
 const SmallText = styled.span`
-  opacity: 0.5;
+  color: ${colors.textColorTertiary};
   font-size: ${TextSizes.xSmall};
   text-align: right;
   display: block;
@@ -31,16 +30,16 @@ const ServerLocationCard = (props: {
   actionButtons: any;
 }): JSX.Element => {
   const location = props.data;
-  const { city, region, country, postCode, countryCode, coords, isp, timezone } = location;
+  const { city, region, country, postCode, countryCode, coords, isp, asn, timezone } = location;
 
   return (
-    <Card heading={props.title} actionButtons={props.actionButtons} styles={cardStyles}>
+    <Card heading={props.title} actionButtons={props.actionButtons}>
       {(postCode || city || region) && (
         <Row lbl="City" val={[postCode, city, region].filter(Boolean).join(', ')} />
       )}
       {country && (
-        <Row lbl="" val="">
-          <b>Country</b>
+        <Row>
+          <span className="lbl">Country</span>
           <CountryValue>
             {country}
             {countryCode && <Flag countryCode={countryCode} width={28} />}
@@ -48,6 +47,8 @@ const ServerLocationCard = (props: {
         </Row>
       )}
       {timezone && <Row lbl="Timezone" val={timezone} />}
+      {isp && <Row lbl="Network" val={isp} />}
+      {asn && <Row lbl="ASN" val={`AS${asn}`} link={`https://bgp.he.net/AS${asn}`} />}
       <MapRow>
         <LocationMap lat={coords.latitude} lon={coords.longitude} label={`Server (${isp})`} />
         <SmallText>

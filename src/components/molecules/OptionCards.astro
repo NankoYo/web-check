@@ -16,32 +16,30 @@ const { cards, numbered = false } = Astro.props;
 ---
 
 <div class="option-cards">
-  {
-    cards.map((card, index) => (
-      <div class="card">
-        {numbered && <span class="option">Option #{index + 1}</span>}
-        <h3>{card.title}</h3>
-        <p>{card.description}</p>
-        {card.buttons && (
-          <div class="buttons">
-            {card.buttons.map((button) => (
-              <Button href={button.link} image={button.image} newTab={button.newTab}>
-                {button.name}
-              </Button>
-            ))}
-          </div>
-        )}
-        {card.command && (
-          <div class="shaddow docker-command">
-            <code>{card.command}</code>
-            <button>
-              <Icon name="copy" size={0.8} />
-            </button>
-          </div>
-        )}
-      </div>
-    ))
-  }
+  {cards.map((card, index) => (
+    <div class="card">
+      {numbered && <span class="option">Option #{index + 1}</span>}
+      <h3>{card.title}</h3>
+      <p>{card.description}</p>
+      {card.buttons && (
+        <div class="buttons">
+          {card.buttons.map((button) => (
+            <Button href={button.link} image={button.image} newTab={button.newTab}>
+              {button.name}
+            </Button>
+          ))}
+        </div>
+      )}
+      {card.command && (
+        <div class="shaddow docker-command">
+          <code>{card.command}</code>
+          <button>
+            <Icon name="copy" size={0.8} />
+          </button>
+        </div>
+      )}
+    </div>
+  ))}
 </div>
 
 <style lang="scss">
@@ -64,7 +62,7 @@ const { cards, numbered = false } = Astro.props;
       border-radius: 4px;
       border: 1px solid var(--primary-transparent);
       .option {
-        color: var(--primary);
+        color: var(--primary-increased-contrast);
         font-size: 0.8rem;
       }
       h3 {
@@ -106,11 +104,11 @@ const { cards, numbered = false } = Astro.props;
     }
   }
   .shaddow {
-    --c0: #f4ffc7;
-    --c1: #d6fb41;
-    --c2: #c2f300;
-    --c3: #a8d200;
-    --c4: #5e7500;
+    --c0: color-mix(in srgb, var(--primary) 30%, white);
+    --c1: var(--primary);
+    --c2: color-mix(in srgb, var(--primary) 90%, black);
+    --c3: color-mix(in srgb, var(--primary) 80%, black);
+    --c4: color-mix(in srgb, var(--primary) 45%, black);
 
     --gradient-shadow: linear-gradient(
       45deg,
@@ -159,7 +157,7 @@ const { cards, numbered = false } = Astro.props;
     &:hover {
       &:before,
       &:after {
-        animation: animate 40s linear infinite;
+        animation-duration: 40s;
       }
       &:after {
         opacity: 0.7;
@@ -176,6 +174,13 @@ const { cards, numbered = false } = Astro.props;
       100% {
         background-position: 0 0;
       }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shaddow:before,
+    .shaddow:after {
+      animation: none;
     }
   }
 </style>

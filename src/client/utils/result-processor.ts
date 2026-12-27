@@ -10,6 +10,7 @@ export interface ServerLocation {
     longitude: number;
   };
   isp: string;
+  asn?: number;
   timezone: string;
 }
 
@@ -33,6 +34,7 @@ export const getLocation = (response: any): ServerLocation => {
       longitude: response.longitude,
     },
     isp: response.org,
+    asn: response.asn,
     timezone: response.timezone,
   };
 };
@@ -56,6 +58,15 @@ export const hasData = (r: any): boolean => {
   if (Array.isArray(r)) return r.some(hasData);
   if (typeof r === 'object') return Object.values(r).some(hasData);
   return true;
+};
+
+// The path of a URL, or the text as it is when it isn't a URL
+export const getPath = (url: string): string => {
+  try {
+    return new URL(url).pathname;
+  } catch {
+    return url;
+  }
 };
 
 export const getServerInfo = (response: any): ServerInfo | null => {

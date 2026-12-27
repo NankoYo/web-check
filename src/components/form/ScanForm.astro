@@ -19,32 +19,28 @@ const { tool, label, buttonLabel = 'Analyze', showCategories = false } = Astro.p
   <div class="controls">
     <AnimatedInput />
     <AnimatedButton label={buttonLabel}>
-      {
-        showCategories && (
-          <button
-            type="button"
-            class="toggle"
-            popovertarget="scan-categories"
-            aria-label="Run one category"
-          >
-            <Icon name="chevron" />
-          </button>
-        )
-      }
+      {showCategories && (
+        <button
+          type="button"
+          class="toggle"
+          popovertarget="scan-categories"
+          aria-label="Run one category"
+        >
+          <Icon name="chevron" />
+        </button>
+      )}
     </AnimatedButton>
   </div>
-  {
-    showCategories && (
-      <div id="scan-categories" class="categories" popover>
-        {categoryIds.map((id) => (
-          <button type="submit" name="tool" value={id}>
-            <Icon name={categories[id].icon} />
-            {categories[id].label}
-          </button>
-        ))}
-      </div>
-    )
-  }
+  {showCategories && (
+    <div id="scan-categories" class="categories" popover>
+      {categoryIds.map((id) => (
+        <button type="submit" name="tool" value={id}>
+          <Icon name={categories[id].icon} />
+          {categories[id].label}
+        </button>
+      ))}
+    </div>
+  )}
   {tool && <input type="hidden" name="tool" value={tool} />}
 </form>
 
@@ -104,14 +100,14 @@ const { tool, label, buttonLabel = 'Analyze', showCategories = false } = Astro.p
     .toggle {
       flex: none;
       padding: 0 1rem;
-      border-left: 2px solid var(--text-color-thirdly);
+      border-left: 2px solid var(--text-color-tertiary);
       anchor-name: --scan-categories;
 
       &:hover,
       &:focus,
       &:focus-visible {
         background: var(--primary-transparent);
-        color: var(--primary);
+        color: var(--primary-increased-contrast);
       }
     }
 
@@ -143,7 +139,7 @@ const { tool, label, buttonLabel = 'Analyze', showCategories = false } = Astro.p
         &:hover,
         &:focus-visible {
           background: var(--primary-transparent);
-          color: var(--primary);
+          color: var(--primary-increased-contrast);
         }
       }
     }
