@@ -139,7 +139,7 @@ const configGroups: { title: string; description: string; options: ConfigOption[
       { key: 'PORTS_TO_CHECK', info: 'Ports the open ports check scans', example: '22,80,443' },
       {
         key: 'CHROME_PATH',
-        info: 'Path to Chromium, for screenshots and tech stack',
+        info: 'Path to Chromium, for screenshots, tech stack and trackers',
         example: '/usr/bin/chromium',
       },
       {
@@ -165,42 +165,40 @@ const configGroups: { title: string; description: string; options: ConfigOption[
   <section class="config">
     <h2>Configuration</h2>
     <p>
-      Web Check runs without any configuration, so everything below is optional.<br />
-      Set values as environment variables, in <code>.env</code>, your host's dashboard, or with <code
-        >docker run -e</code
-      >.
+      Web Check runs without any configuration, so everything below is optional.
+      <br />
+      Set values as environment variables, in <code>.env</code>, your host's dashboard, or with{' '}
+      <code>docker run -e</code>.
     </p>
-    {
-      configGroups.map((group) => (
-        <details>
-          <summary>
-            <h3>{group.title}</h3>
-            <span>{group.description}</span>
-          </summary>
-          <dl>
-            {group.options.map((option) => (
-              <div>
-                <dt>{option.key}</dt>
-                <dd>
-                  {option.info}
-                  {option.example && (
-                    <>
-                      {' '}
-                      (e.g.<code>{option.example}</code>)
-                    </>
-                  )}
-                  {option.link && (
-                    <a href={option.link} target="_blank" rel="noreferrer">
-                      Get a key
-                    </a>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-      ))
-    }
+    {configGroups.map((group) => (
+      <details>
+        <summary>
+          <h3>{group.title}</h3>
+          <span>{group.description}</span>
+        </summary>
+        <dl>
+          {group.options.map((option) => (
+            <div>
+              <dt>{option.key}</dt>
+              <dd>
+                {option.info}
+                {option.example && (
+                  <>
+                    {' '}
+                    (e.g.<code>{option.example}</code>)
+                  </>
+                )}
+                {option.link && (
+                  <a href={option.link} target="_blank" rel="noreferrer">
+                    Get a key
+                  </a>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    ))}
   </section>
 
   <SponsorCard />
@@ -264,7 +262,7 @@ const configGroups: { title: string; description: string; options: ConfigOption[
         transition: rotate 0.3s ease;
       }
       &:hover h3 {
-        color: var(--primary);
+        color: var(--primary-increased-contrast);
       }
       h3 {
         margin: 0;
@@ -298,7 +296,7 @@ const configGroups: { title: string; description: string; options: ConfigOption[
     dt {
       font-family: var(--font-mono);
       font-size: 0.9rem;
-      color: var(--primary);
+      color: var(--primary-increased-contrast);
       overflow-wrap: anywhere;
     }
     dd {

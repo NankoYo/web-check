@@ -11,6 +11,7 @@ import ScreenshotCard from 'client/components/Results/Screenshot';
 import SslCertCard from 'client/components/Results/SslCert';
 import HeadersCard from 'client/components/Results/Headers';
 import CookiesCard from 'client/components/Results/Cookies';
+import TrackersCard from 'client/components/Results/Trackers';
 import RobotsTxtCard from 'client/components/Results/RobotsTxt';
 import DnsRecordsCard from 'client/components/Results/DnsRecords';
 import RedirectsCard from 'client/components/Results/Redirects';
@@ -20,6 +21,7 @@ import OpenPortsCard from 'client/components/Results/OpenPorts';
 import TraceRouteCard from 'client/components/Results/TraceRoute';
 import CarbonFootprintCard from 'client/components/Results/CarbonFootprint';
 import DnsSecCard from 'client/components/Results/DnsSec';
+import CaaRecordsCard from 'client/components/Results/CaaRecords';
 import HstsCard from 'client/components/Results/Hsts';
 import SitemapCard from 'client/components/Results/Sitemap';
 import DomainLookup from 'client/components/Results/DomainLookup';
@@ -31,12 +33,14 @@ import SocialTagsCard from 'client/components/Results/SocialTags';
 import SocialPresenceCard from 'client/components/Results/SocialPresence';
 import MailConfigCard from 'client/components/Results/MailConfig';
 import HttpSecurityCard from 'client/components/Results/HttpSecurity';
+import MixedContentCard from 'client/components/Results/MixedContent';
 import FirewallCard from 'client/components/Results/Firewall';
 import ArchivesCard from 'client/components/Results/Archives';
 import RankCard from 'client/components/Results/Rank';
 import BlockListsCard from 'client/components/Results/BlockLists';
 import ThreatsCard from 'client/components/Results/Threats';
 import BreachesCard from 'client/components/Results/Breaches';
+import InfostealersCard from 'client/components/Results/Infostealers';
 import TlsConnectionCard from 'client/components/Results/TlsConnection';
 import TlsSecurityAuditCard from 'client/components/Results/TlsSecurityAudit';
 import TlsClientCompatCard from 'client/components/Results/TlsClientCompat';
@@ -187,6 +191,12 @@ export const jobs: JobSpec[] = [
     fetcher: fetchAndProcess('cookies?url=${url}'),
   },
   {
+    id: 'trackers',
+    expectedAddressTypes: [...URL_ONLY],
+    cards: [card('trackers', TrackersCard)],
+    fetcher: fetchAndProcess('trackers?url=${url}'),
+  },
+  {
     id: 'headers',
     expectedAddressTypes: [...URL_ONLY],
     cards: [card('headers', HeadersCard)],
@@ -203,6 +213,12 @@ export const jobs: JobSpec[] = [
     expectedAddressTypes: [...URL_ONLY],
     cards: [card('http-security', HttpSecurityCard)],
     fetcher: fetchAndProcess('http-security?url=${url}'),
+  },
+  {
+    id: 'mixed-content',
+    expectedAddressTypes: [...URL_ONLY],
+    cards: [card('mixed-content', MixedContentCard)],
+    fetcher: fetchAndProcess('mixed-content?url=${url}'),
   },
   {
     id: 'tls-connection',
@@ -256,6 +272,12 @@ export const jobs: JobSpec[] = [
     fetcher: fetchAndProcess('dnssec?url=${url}'),
   },
   {
+    id: 'caa-records',
+    expectedAddressTypes: [...URL_ONLY],
+    cards: [card('caa-records', CaaRecordsCard)],
+    fetcher: fetchAndProcess('caa-records?url=${url}'),
+  },
+  {
     id: 'hsts',
     expectedAddressTypes: [...URL_ONLY],
     cards: [card('hsts', HstsCard)],
@@ -272,6 +294,12 @@ export const jobs: JobSpec[] = [
     expectedAddressTypes: [...URL_ONLY],
     cards: [card('breaches', BreachesCard)],
     fetcher: fetchAndProcess('breaches?url=${url}'),
+  },
+  {
+    id: 'infostealers',
+    expectedAddressTypes: [...URL_ONLY],
+    cards: [card('infostealers', InfostealersCard)],
+    fetcher: fetchAndProcess('infostealers?url=${url}'),
   },
   {
     id: 'mail-config',
@@ -372,10 +400,13 @@ export const jobs: JobSpec[] = [
 interface Filter {
   category?: CategoryId;
   check?: CheckId;
+  skip?: string[];
 }
 
-const matches = (card: JobSpec['cards'][number], { category, check }: Filter = {}) =>
-  (!category || card.categories.includes(category)) && (!check || card.id === check);
+// Asking for one check by name runs it, even if it's in the skip list
+const matches = (card: JobSpec['cards'][number], { category, check, skip = [] }: Filter = {}) =>
+  (!category || card.categories.includes(category)) &&
+  (check ? card.id === check : !skip.includes(card.id));
 
 // Jobs to run for a category or single check, cardless jobs like get-ip always run
 export const jobsFor = (filter?: Filter): JobSpec[] =>

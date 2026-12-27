@@ -14,23 +14,21 @@ const { ids, heading = 'What gets checked', showCategories = false } = Astro.pro
 <section class="checks">
   <h2>{heading}</h2>
   <ul>
-    {
-      ids.map((id) => (
-        <li id={id}>
-          <a href={`/${id}`}>
-            <h3>{checks[id].title}</h3>
-            <p>{checks[id].summary}</p>
-          </a>
-          {showCategories && (
-            <p class="tags">
-              {checks[id].categories.map((category) => (
-                <a href={`/${category}`}>{categories[category].label}</a>
-              ))}
-            </p>
-          )}
-        </li>
-      ))
-    }
+    {ids.map((id) => (
+      <li id={id}>
+        <a href={`/${id}`}>
+          <h3>{checks[id].title}</h3>
+          <p>{checks[id].summary}</p>
+        </a>
+        {showCategories && (
+          <p class="tags">
+            {checks[id].categories.map((category) => (
+              <a href={`/${category}`}>{categories[category].label}</a>
+            ))}
+          </p>
+        )}
+      </li>
+    ))}
   </ul>
 </section>
 
@@ -62,7 +60,7 @@ const { ids, heading = 'What gets checked', showCategories = false } = Astro.pro
         text-decoration: none;
 
         h3 {
-          color: var(--primary);
+          color: var(--primary-increased-contrast);
         }
       }
     }
@@ -89,11 +87,11 @@ const { ids, heading = 'What gets checked', showCategories = false } = Astro.pro
       font-size: 0.8rem;
 
       a {
-        color: var(--text-color-thirdly);
+        color: var(--text-color-tertiary);
 
         &:hover,
         &:focus-visible {
-          color: var(--primary);
+          color: var(--primary-increased-contrast);
           text-decoration: none;
         }
       }
